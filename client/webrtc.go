@@ -67,7 +67,7 @@ func NewOfferer(x *XmppClient, serverJID string, onMsg func([]byte), onClose fun
 		if c == nil {
 			return
 		}
-		j, _ := c.ToJSON()
+		j := c.ToJSON()
 		b, _ := json.Marshal(j)
 		x.SendMessage(serverJID, "CAND:"+base64.StdEncoding.EncodeToString(b))
 	})
