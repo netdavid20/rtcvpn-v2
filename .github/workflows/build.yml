@@ -13,6 +13,8 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.2'
       - run: go mod tidy
       - run: go build -o client-windows.exe ./cmd/client
       - run: GOOS=linux GOARCH=arm GOARM=7 go build -o client-linux-arm32 ./cmd/client
