@@ -19,7 +19,7 @@ jobs:
       - run: go build -o client-windows.exe ./cmd/client
       - run: GOOS=linux GOARCH=arm GOARM=7 go build -o client-linux-arm32 ./cmd/client
       - run: mkdir -p android/app/src/main/assets && cp client-linux-arm32 android/app/src/main/assets/client-arm
-      - run: cd android && gradle assembleDebug --no-daemon
+      - run: cd android && gradle :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: rtcvpn-apk-y-binarios
